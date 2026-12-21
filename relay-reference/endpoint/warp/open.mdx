@@ -1,0 +1,30 @@
+---
+title: "Open Warp"
+openapi: "relay-reference/openapi.json POST /warp"
+---
+
+Open a Warp: a live, two-way file transfer between you and one other person, who does not need a Snipp account. Safe to call again: while your Warp is still open, it comes back instead of a new one.
+
+## How it works
+
+1. **Open:** this endpoint returns a `url` and a `code`. Show the `url` as a QR code or send it, or read out the `code`, which works in "Have a code?" on [snipp.gg/warp](https://snipp.gg/warp). The other person opens it in any browser and taps Connect.
+2. **Watch:** poll [`GET /warp/{id}`](/relay-reference/endpoint/warp/get) every few seconds. `warp.guest.joined` turns true when someone connects, and `files` lists everything sent both ways.
+3. **Send:** start a file with [`POST /warp/{id}/files`](/relay-reference/endpoint/warp/send-file), then send its pieces with [`PUT /warp/{id}/files/{file}/pieces/{piece}`](/relay-reference/endpoint/warp/upload-piece). It appears on the other end when the last piece lands.
+4. **Receive:** once a file from the other person has `done` equal to `pieces`, fetch it with [`GET /warp/{id}/files/{file}`](/relay-reference/endpoint/warp/download).
+5. **End:** [`DELETE /warp/{id}`](/relay-reference/endpoint/warp/end) deletes every file. Otherwise the Warp ends on its own after 24 hours.
+
+## Behavior
+
+- Needs Ultra, otherwise `403` with type `plan_required`.
+- You have one Warp at a time. It is the same Warp [snipp.gg/warp](https://snipp.gg/warp) shows when you are signed in, so you can open it here and keep going there, or the other way round.
+- A Warp lasts 24 hours from when it opened. For an hour after `expires_at`, pieces of files already started and downloads still work. After that they return `410` with type `ended`, and once the Warp is cleared a minute or so later, `404`.
+- Files are relayed, never posted: nothing lands in your gallery, and every file is deleted when the Warp ends.
+- Every file counts against a weekly Warp allowance piece by piece as it arrives, in both directions. The allowance is the size of your [weekly usage limit](/concepts/plans#weekly-usage-limit) and resets on the same schedule, but it is counted separately from uploads.
+- Up to 1,000 files per Warp, each up to your plan's per-file limit.
+
+## Example
+
+```bash
+curl -X POST "https://relay.snipp.gg/warp" \
+  -H "relay-key: YOUR_RELAY_KEY"
+```

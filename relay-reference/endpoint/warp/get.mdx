@@ -1,0 +1,21 @@
+---
+title: "Get Warp"
+openapi: "relay-reference/openapi.json GET /warp/{id}"
+---
+
+Who is connected to your Warp and every file in it, both ways. Poll it every few seconds while the Warp is open.
+
+## Behavior
+
+- `warp.guest.joined` is true while someone is connected. `guest.user` is set when they are signed in to Snipp, and `guest.device` describes their browser.
+- Files you send have `sender: owner`, files sent to you have `sender: guest`. A file is complete when `done` equals `pieces`, and `received` turns true once the receiver has downloaded it in full.
+- `url` and `code` change when you [disconnect the guest](/relay-reference/endpoint/warp/disconnect), so always show the latest ones.
+- Returns `410` with type `ended` an hour after `expires_at`, and `404` once the Warp has ended or for a Warp that is not yours.
+- Returns `403` with type `plan_required` if your account no longer has Ultra.
+
+## Example
+
+```bash
+curl "https://relay.snipp.gg/warp/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40" \
+  -H "relay-key: YOUR_RELAY_KEY"
+```

@@ -1,0 +1,20 @@
+---
+title: "Download File"
+openapi: "relay-reference/openapi.json GET /warp/{id}/files/{file}"
+---
+
+Download a file the other person sent you. The body is the file itself, with its name in `Content-Disposition`.
+
+## Behavior
+
+- Only files sent to you can be downloaded: your own return `403` with type `forbidden`.
+- A file still arriving returns `400` with `This file is still arriving.` Wait until `done` equals `pieces` in [`GET /warp/{id}`](/relay-reference/endpoint/warp/get).
+- Each file can be downloaded 3 times. After that it returns `403` with type `forbidden`.
+- Downloads keep working for an hour after `expires_at`, then return `410` with type `ended`.
+
+## Example
+
+```bash
+curl -OJ "https://relay.snipp.gg/warp/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/files/b2e7d4a1-9c3f-4e8b-a6d2-7f1c0e9b5a34" \
+  -H "relay-key: YOUR_RELAY_KEY"
+```

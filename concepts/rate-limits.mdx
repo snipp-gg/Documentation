@@ -35,6 +35,11 @@ Rate limits protect Snipp from abuse and keep performance consistent for everyon
 | `GET /users/{id}/live/chat` | 30 requests | Per minute |
 | `POST /users/{id}/live/chat` and `DELETE /users/{id}/live/chat/{message_id}` | 30 requests combined | Per minute |
 | `POST` and `DELETE /users/{id}/live/timeouts/{user_id}`, `POST` and `DELETE /users/{id}/live/bans/{user_id}` | 20 requests combined | Per minute |
+| `POST /warp` | 20 requests | Per hour |
+| `GET` and `DELETE /warp/{id}`, `DELETE /warp/{id}/guest` | 150 requests combined | Per minute |
+| `POST /warp/{id}/files` and `DELETE /warp/{id}/files/{file}` | 150 requests combined | Per minute |
+| `PUT /warp/{id}/files/{file}/pieces/{piece}` | 600 requests | Per minute |
+| `GET /warp/{id}/files/{file}` | 60 requests | Per minute |
 
 ## Relay Limits
 

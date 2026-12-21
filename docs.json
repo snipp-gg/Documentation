@@ -147,6 +147,19 @@
             ]
           },
           {
+            "group": "Warp",
+            "pages": [
+              "api-reference/endpoint/warp/open",
+              "api-reference/endpoint/warp/get",
+              "api-reference/endpoint/warp/send-file",
+              "api-reference/endpoint/warp/upload-piece",
+              "api-reference/endpoint/warp/download",
+              "api-reference/endpoint/warp/delete-file",
+              "api-reference/endpoint/warp/disconnect",
+              "api-reference/endpoint/warp/end"
+            ]
+          },
+          {
             "group": "Meta",
             "pages": [
               "api-reference/endpoint/region"
@@ -230,6 +243,19 @@
               "relay-reference/endpoint/live/timeout-remove",
               "relay-reference/endpoint/live/ban",
               "relay-reference/endpoint/live/unban"
+            ]
+          },
+          {
+            "group": "Warp",
+            "pages": [
+              "relay-reference/endpoint/warp/open",
+              "relay-reference/endpoint/warp/get",
+              "relay-reference/endpoint/warp/send-file",
+              "relay-reference/endpoint/warp/upload-piece",
+              "relay-reference/endpoint/warp/download",
+              "relay-reference/endpoint/warp/delete-file",
+              "relay-reference/endpoint/warp/disconnect",
+              "relay-reference/endpoint/warp/end"
             ]
           },
           {

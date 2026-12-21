@@ -37,11 +37,12 @@ Successful responses never carry `error`, `message` or `success` keys. Any `2xx`
 | `banned` | `403` | You are banned from a stream's chat. You can still watch. |
 | `chat_off` | `403` | The streamer turned their chat off. |
 | `slow_mode` | `403` | The chat is in slow mode and you sent a message too soon. `retry_at` says when you can send the next one. |
-| `quota_exceeded` | `400` | The upload would exceed your [weekly usage limit](/concepts/plans#weekly-usage-limit). On Relay, turning on priority streaming with no priority minutes left returns this type with `403`. |
+| `quota_exceeded` | `400` | The upload would exceed your [weekly usage limit](/concepts/plans#weekly-usage-limit), or a [Warp](/api-reference/endpoint/warp/send-file) file would exceed your weekly Warp allowance. On Relay, turning on priority streaming with no priority minutes left returns this type with `403`. |
 | `unsupported_type` | `400` | The file type is not supported, or cannot be converted to the requested format. |
 | `upload_failed` | `400` | Every file in a multi-file upload failed. See [Partial upload failures](#partial-upload-failures). |
 | `not_found` | `404` | The resource does not exist, or you cannot see it. Unknown paths return this too. |
 | `method_not_allowed` | `405` | The path exists but not with this method. The `Allow` header lists the methods it accepts. |
+| `ended` | `410` | The [Warp](/api-reference/endpoint/warp/open) has ended. Open a new one. |
 | `file_too_large` | `413` | A file, or the whole request, is larger than your plan allows. |
 | `rate_limited` | `429` | Too many requests. Wait for the number of seconds in `Retry-After`. See [Rate Limits](/concepts/rate-limits). |
 | `internal` | `500` | Something went wrong on our side. Retry, and contact support with the `request-id` if it persists. |

@@ -1,0 +1,19 @@
+---
+title: "End Warp"
+openapi: "api-reference/openapi.json DELETE /warp/{id}"
+---
+
+End your Warp now instead of waiting for it to expire. The other person is disconnected and every file in it is deleted.
+
+## Behavior
+
+- Needs an API key with gallery access, like the gallery endpoints. Other keys get `403` with type `forbidden`, and team keys get `401`. See [Authentication](/authentication).
+- Calling [`POST /warp`](/api-reference/endpoint/warp/open) afterwards opens a new Warp with a new link and code.
+- Ending a Warp does not return the weekly Warp allowance its files already used.
+
+## Example
+
+```bash
+curl -X DELETE "https://api.snipp.gg/warp/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40" \
+  -H "api-key: YOUR_API_KEY"
+```

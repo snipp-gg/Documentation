@@ -112,6 +112,14 @@ Anyone who holds a team key can upload with it, so treat it like any other crede
 | `DELETE` | [`/users/{id}/live/timeouts/{user_id}`](/relay-reference/endpoint/live/timeout-remove) | Let a timed-out user chat again. |
 | `POST` | [`/users/{id}/live/bans/{user_id}`](/relay-reference/endpoint/live/ban) | Ban a user from your chat. |
 | `DELETE` | [`/users/{id}/live/bans/{user_id}`](/relay-reference/endpoint/live/unban) | Unban a user from your chat. |
+| `POST` | [`/warp`](/relay-reference/endpoint/warp/open) | Open a Warp to send and receive files with someone. Ultra only. |
+| `GET` | [`/warp/{id}`](/relay-reference/endpoint/warp/get) | Who is connected and every file in your Warp. |
+| `POST` | [`/warp/{id}/files`](/relay-reference/endpoint/warp/send-file) | Start sending a file. |
+| `PUT` | [`/warp/{id}/files/{file}/pieces/{piece}`](/relay-reference/endpoint/warp/upload-piece) | Send one piece of a file. |
+| `GET` | [`/warp/{id}/files/{file}`](/relay-reference/endpoint/warp/download) | Download a file sent to you. |
+| `DELETE` | [`/warp/{id}/files/{file}`](/relay-reference/endpoint/warp/delete-file) | Remove a file. |
+| `DELETE` | [`/warp/{id}/guest`](/relay-reference/endpoint/warp/disconnect) | Disconnect the other person. |
+| `DELETE` | [`/warp/{id}`](/relay-reference/endpoint/warp/end) | End your Warp and delete its files. |
 | `POST` | [`/users/{id}/follow`](/relay-reference/endpoint/users/follow) | Follow a user. |
 | `DELETE` | [`/users/{id}/follow`](/relay-reference/endpoint/users/unfollow) | Unfollow a user. |
 | `DELETE` | [`/users/@me/followers/{id}`](/relay-reference/endpoint/users/remove-follower) | Remove one of your followers. |

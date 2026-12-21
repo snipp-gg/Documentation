@@ -1,0 +1,19 @@
+---
+title: "Disconnect Guest"
+openapi: "relay-reference/openapi.json DELETE /warp/{id}/guest"
+---
+
+Disconnect the other person so someone else can connect.
+
+## Behavior
+
+- The Warp gets a new `url` and `code` right away, so the old link and code stop working. Read them from [`GET /warp/{id}`](/relay-reference/endpoint/warp/get).
+- Files you sent, and files still arriving from the person you disconnected, are deleted. Files they finished sending stay.
+- Works with no one connected too: the files you sent are still deleted, and the Warp still gets a new link and code.
+
+## Example
+
+```bash
+curl -X DELETE "https://relay.snipp.gg/warp/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/guest" \
+  -H "relay-key: YOUR_RELAY_KEY"
+```

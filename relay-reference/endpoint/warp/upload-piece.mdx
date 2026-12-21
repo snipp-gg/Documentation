@@ -1,0 +1,22 @@
+---
+title: "Upload File Piece"
+openapi: "relay-reference/openapi.json PUT /warp/{id}/files/{file}/pieces/{piece}"
+---
+
+Send one piece of a file you started with [`POST /warp/{id}/files`](/relay-reference/endpoint/warp/send-file), in the `file` field of a multipart body.
+
+## Behavior
+
+- Every piece is exactly `piece_size` bytes (52,428,800) except the last, which holds the rest. Any other length returns `400` with `Invalid piece length.`
+- Send pieces in any order and several at a time. Sending a piece that is already stored again returns `200` without changing it, so a piece can be retried safely.
+- The file appears on the other end when `done` equals `pieces`. Each piece counts against your weekly Warp allowance as it is stored, and stays counted if the file is removed before it finishes.
+- Only files you sent take pieces: a file sent to you returns `403` with type `forbidden`. A file removed while its pieces were arriving returns `404`.
+- Pieces have their own [rate limit](/concepts/rate-limits) of 600 per minute.
+
+## Example
+
+```bash
+curl -X PUT "https://relay.snipp.gg/warp/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/files/b2e7d4a1-9c3f-4e8b-a6d2-7f1c0e9b5a34/pieces/0" \
+  -H "relay-key: YOUR_RELAY_KEY" \
+  -F "file=@notes.pdf"
+```

@@ -78,6 +78,14 @@ api-key: YOUR_API_KEY
 | `DELETE` | [`/users/{id}/live/timeouts/{user_id}`](/api-reference/endpoint/live/timeout-remove) | Let a timed-out user chat again. |
 | `POST` | [`/users/{id}/live/bans/{user_id}`](/api-reference/endpoint/live/ban) | Ban a user from your chat. |
 | `DELETE` | [`/users/{id}/live/bans/{user_id}`](/api-reference/endpoint/live/unban) | Unban a user from your chat. |
+| `POST` | [`/warp`](/api-reference/endpoint/warp/open) | Open a Warp to send and receive files with someone. Ultra only. |
+| `GET` | [`/warp/{id}`](/api-reference/endpoint/warp/get) | Who is connected and every file in your Warp. |
+| `POST` | [`/warp/{id}/files`](/api-reference/endpoint/warp/send-file) | Start sending a file. |
+| `PUT` | [`/warp/{id}/files/{file}/pieces/{piece}`](/api-reference/endpoint/warp/upload-piece) | Send one piece of a file. |
+| `GET` | [`/warp/{id}/files/{file}`](/api-reference/endpoint/warp/download) | Download a file sent to you. |
+| `DELETE` | [`/warp/{id}/files/{file}`](/api-reference/endpoint/warp/delete-file) | Remove a file. |
+| `DELETE` | [`/warp/{id}/guest`](/api-reference/endpoint/warp/disconnect) | Disconnect the other person. |
+| `DELETE` | [`/warp/{id}`](/api-reference/endpoint/warp/end) | End your Warp and delete its files. |
 | `GET` | [`/gifs`](/api-reference/endpoint/gifs) | Browse public GIFs. No key required. |
 | `POST` | [`/convert`](/api-reference/endpoint/convert) | Convert an image or video. Returns the file and stores nothing. |
 | `GET` | [`/usage-history`](/api-reference/endpoint/usage-history) | Your daily upload activity for the last 365 days. |

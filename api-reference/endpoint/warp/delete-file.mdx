@@ -1,0 +1,19 @@
+---
+title: "Remove File"
+openapi: "api-reference/openapi.json DELETE /warp/{id}/files/{file}"
+---
+
+Remove a file from your Warp: one you sent, at any time, or one the other person is still sending, which stops it.
+
+## Behavior
+
+- Needs an API key with gallery access, like the gallery endpoints. Other keys get `403` with type `forbidden`, and team keys get `401`. See [Authentication](/authentication).
+- A file the other person has finished sending cannot be removed: `400` with `This file has already arrived.` It is deleted with the Warp.
+- Removing a file that is still arriving frees the part of your weekly Warp allowance its missing pieces were holding. Pieces already stored stay counted.
+
+## Example
+
+```bash
+curl -X DELETE "https://api.snipp.gg/warp/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/files/b2e7d4a1-9c3f-4e8b-a6d2-7f1c0e9b5a34" \
+  -H "api-key: YOUR_API_KEY"
+```

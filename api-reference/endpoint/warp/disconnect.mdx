@@ -1,0 +1,20 @@
+---
+title: "Disconnect Guest"
+openapi: "api-reference/openapi.json DELETE /warp/{id}/guest"
+---
+
+Disconnect the other person so someone else can connect.
+
+## Behavior
+
+- Needs an API key with gallery access, like the gallery endpoints. Other keys get `403` with type `forbidden`, and team keys get `401`. See [Authentication](/authentication).
+- The Warp gets a new `url` and `code` right away, so the old link and code stop working. Read them from [`GET /warp/{id}`](/api-reference/endpoint/warp/get).
+- Files you sent, and files still arriving from the person you disconnected, are deleted. Files they finished sending stay.
+- Works with no one connected too: the files you sent are still deleted, and the Warp still gets a new link and code.
+
+## Example
+
+```bash
+curl -X DELETE "https://api.snipp.gg/warp/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/guest" \
+  -H "api-key: YOUR_API_KEY"
+```

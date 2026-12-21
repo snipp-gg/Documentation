@@ -2924,6 +2924,770 @@
         }
       }
     },
+    "/warp": {
+      "post": {
+        "summary": "Open Warp",
+        "description": "Open a Warp, or get the one you already have open.",
+        "operationId": "openWarp",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "headers": {
+              "request-id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "warp": {
+                      "$ref": "#/components/schemas/Warp"
+                    }
+                  },
+                  "required": [
+                    "warp"
+                  ]
+                },
+                "example": {
+                  "warp": {
+                    "id": "6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40",
+                    "url": "https://snipp.gg/warp/3a7f9c2e1b8d4f6a0c5e9b2d7f1a3c8e6b4d0f2a9c7e5b1d3f8a6c4e2b0d9f7a",
+                    "code": "7KQ2-M9XD",
+                    "expired": false,
+                    "expires_at": "2026-12-22T10:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "405": {
+            "$ref": "#/components/responses/E405"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "description": "Uploads are paused. Try again shortly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/warp/{id}": {
+      "get": {
+        "summary": "Get Warp",
+        "description": "Who is connected and every file in the Warp.",
+        "operationId": "getWarp",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The `warp.id` from `POST /warp`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "headers": {
+              "request-id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "warp": {
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/Warp"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "guest": {
+                              "$ref": "#/components/schemas/WarpGuest"
+                            }
+                          },
+                          "required": [
+                            "guest"
+                          ]
+                        }
+                      ]
+                    },
+                    "files": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/WarpFile"
+                      }
+                    }
+                  },
+                  "required": [
+                    "warp",
+                    "files"
+                  ]
+                },
+                "example": {
+                  "warp": {
+                    "id": "6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40",
+                    "url": "https://snipp.gg/warp/3a7f9c2e1b8d4f6a0c5e9b2d7f1a3c8e6b4d0f2a9c7e5b1d3f8a6c4e2b0d9f7a",
+                    "code": "7KQ2-M9XD",
+                    "expired": false,
+                    "expires_at": "2026-12-22T10:00:00.000Z",
+                    "guest": {
+                      "joined": true,
+                      "user": null,
+                      "device": {
+                        "browser": "Safari",
+                        "os": "iOS",
+                        "type": "mobile"
+                      }
+                    }
+                  },
+                  "files": [
+                    {
+                      "id": "b2e7d4a1-9c3f-4e8b-a6d2-7f1c0e9b5a34",
+                      "sender": "guest",
+                      "name": "IMG_2041.HEIC",
+                      "mime": "image/heic",
+                      "size": 3481274,
+                      "pieces": 1,
+                      "done": 1,
+                      "received": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "405": {
+            "$ref": "#/components/responses/E405"
+          },
+          "410": {
+            "$ref": "#/components/responses/E410"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          }
+        }
+      },
+      "delete": {
+        "summary": "End Warp",
+        "description": "End the Warp and delete every file in it.",
+        "operationId": "endWarp",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The `warp.id` from `POST /warp`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deleted.",
+            "headers": {
+              "request-id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "deleted": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deleted"
+                  ]
+                },
+                "example": {
+                  "id": "6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40",
+                  "deleted": true
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "405": {
+            "$ref": "#/components/responses/E405"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          }
+        }
+      }
+    },
+    "/warp/{id}/guest": {
+      "delete": {
+        "summary": "Disconnect Guest",
+        "description": "Disconnect the other person and give the Warp a new link and code.",
+        "operationId": "disconnectWarpGuest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The `warp.id` from `POST /warp`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Disconnected.",
+            "headers": {
+              "request-id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "disconnected": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "disconnected"
+                  ]
+                },
+                "example": {
+                  "disconnected": true
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "405": {
+            "$ref": "#/components/responses/E405"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          }
+        }
+      }
+    },
+    "/warp/{id}/files": {
+      "post": {
+        "summary": "Send File",
+        "description": "Start sending a file to the other person.",
+        "operationId": "startWarpFile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The `warp.id` from `POST /warp`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255,
+                    "description": "File name, with its extension, up to 255 characters. The first 200 characters are kept, plus the extension."
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Size in bytes."
+                  },
+                  "mime": {
+                    "type": "string",
+                    "description": "MIME type, such as `application/pdf`. Defaults to `application/octet-stream`."
+                  }
+                },
+                "required": [
+                  "name",
+                  "size"
+                ]
+              },
+              "example": {
+                "name": "notes.pdf",
+                "size": 184320,
+                "mime": "application/pdf"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Started.",
+            "headers": {
+              "request-id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "pieces": {
+                          "type": "integer",
+                          "description": "How many pieces to send."
+                        },
+                        "piece_size": {
+                          "type": "integer",
+                          "description": "Bytes in every piece except the last, which holds the rest: 52,428,800 (50 MiB)."
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "pieces",
+                        "piece_size"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "file"
+                  ]
+                },
+                "example": {
+                  "file": {
+                    "id": "b2e7d4a1-9c3f-4e8b-a6d2-7f1c0e9b5a34",
+                    "pieces": 1,
+                    "piece_size": 52428800
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "405": {
+            "$ref": "#/components/responses/E405"
+          },
+          "410": {
+            "$ref": "#/components/responses/E410"
+          },
+          "413": {
+            "$ref": "#/components/responses/E413"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "description": "Uploads are paused. Try again shortly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/warp/{id}/files/{file}": {
+      "get": {
+        "summary": "Download File",
+        "description": "Download a file the other person sent you.",
+        "operationId": "downloadWarpFile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The `warp.id` from `POST /warp`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "file",
+            "in": "path",
+            "required": true,
+            "description": "The file `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file. `Content-Disposition` carries its name.",
+            "headers": {
+              "request-id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            },
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "405": {
+            "$ref": "#/components/responses/E405"
+          },
+          "410": {
+            "$ref": "#/components/responses/E410"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Remove File",
+        "description": "Remove a file you sent, or stop one still arriving from the other person.",
+        "operationId": "deleteWarpFile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The `warp.id` from `POST /warp`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "file",
+            "in": "path",
+            "required": true,
+            "description": "The file `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deleted.",
+            "headers": {
+              "request-id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "deleted": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deleted"
+                  ]
+                },
+                "example": {
+                  "id": "b2e7d4a1-9c3f-4e8b-a6d2-7f1c0e9b5a34",
+                  "deleted": true
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "405": {
+            "$ref": "#/components/responses/E405"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          }
+        }
+      }
+    },
+    "/warp/{id}/files/{file}/pieces/{piece}": {
+      "put": {
+        "summary": "Upload File Piece",
+        "description": "Send one piece of a file you started.",
+        "operationId": "uploadWarpFilePiece",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The `warp.id` from `POST /warp`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "file",
+            "in": "path",
+            "required": true,
+            "description": "The file `id`.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "piece",
+            "in": "path",
+            "required": true,
+            "description": "Zero-based piece index, below `file.pieces`.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "The bytes of this piece: exactly `piece_size` bytes, or the rest of the file for the last piece."
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Stored.",
+            "headers": {
+              "request-id": {
+                "$ref": "#/components/headers/RequestId"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "file": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "pieces": {
+                          "type": "integer"
+                        },
+                        "done": {
+                          "type": "integer",
+                          "description": "Pieces stored so far. The file reaches the other person when this equals `pieces`."
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "pieces",
+                        "done"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "file"
+                  ]
+                },
+                "example": {
+                  "file": {
+                    "id": "b2e7d4a1-9c3f-4e8b-a6d2-7f1c0e9b5a34",
+                    "pieces": 1,
+                    "done": 1
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "403": {
+            "$ref": "#/components/responses/E403"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "405": {
+            "$ref": "#/components/responses/E405"
+          },
+          "410": {
+            "$ref": "#/components/responses/E410"
+          },
+          "429": {
+            "$ref": "#/components/responses/E429"
+          },
+          "500": {
+            "$ref": "#/components/responses/E500"
+          },
+          "503": {
+            "description": "Uploads are paused, or the server has no room for this piece right now. Try again shortly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/users/{id}/live": {
       "get": {
         "summary": "Get User Live Stream",
@@ -3694,6 +4458,7 @@
           "chat_off",
           "slow_mode",
           "not_found",
+          "ended",
           "method_not_allowed",
           "file_too_large",
           "unsupported_type",
@@ -5078,6 +5843,159 @@
           "user",
           "banned_at"
         ]
+      },
+      "Warp": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "url": {
+            "type": "string",
+            "description": "The link the other person opens to connect. Show it as a QR code or send it."
+          },
+          "code": {
+            "type": "string",
+            "description": "An 8-character code, as `XXXX-XXXX`, the other person can type into snipp.gg/warp instead of opening the link."
+          },
+          "expired": {
+            "type": "boolean",
+            "description": "True once the Warp is past `expires_at`. Pieces and downloads keep working for an hour after that."
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "code",
+          "expired",
+          "expires_at"
+        ],
+        "description": "A live, two-way file transfer between you and one other person."
+      },
+      "WarpGuest": {
+        "type": "object",
+        "properties": {
+          "joined": {
+            "type": "boolean",
+            "description": "Whether someone is connected."
+          },
+          "user": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRef"
+              }
+            ],
+            "nullable": true,
+            "description": "The connected person, when they are signed in to Snipp."
+          },
+          "device": {
+            "type": "object",
+            "nullable": true,
+            "description": "The connected browser, read from its user agent. Null when no one is connected.",
+            "properties": {
+              "browser": {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  "Edge",
+                  "Opera",
+                  "Firefox",
+                  "Chrome",
+                  "Safari",
+                  null
+                ]
+              },
+              "os": {
+                "type": "string",
+                "nullable": true,
+                "enum": [
+                  "iOS",
+                  "Android",
+                  "macOS",
+                  "Windows",
+                  "ChromeOS",
+                  "Linux",
+                  null
+                ]
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "desktop",
+                  "mobile",
+                  "tablet"
+                ]
+              }
+            },
+            "required": [
+              "browser",
+              "os",
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "joined",
+          "user",
+          "device"
+        ],
+        "description": "Who is connected to the other end of a Warp."
+      },
+      "WarpFile": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sender": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "guest"
+            ],
+            "description": "`owner` for files you send, `guest` for files sent to you."
+          },
+          "name": {
+            "type": "string"
+          },
+          "mime": {
+            "type": "string",
+            "description": "The MIME type the sender gave, or `application/octet-stream`."
+          },
+          "size": {
+            "type": "integer",
+            "description": "Size in bytes."
+          },
+          "pieces": {
+            "type": "integer",
+            "description": "How many pieces the file is sent in."
+          },
+          "done": {
+            "type": "integer",
+            "description": "How many pieces have arrived. The file is complete when this equals `pieces`."
+          },
+          "received": {
+            "type": "boolean",
+            "description": "Whether the receiver has downloaded it in full."
+          }
+        },
+        "required": [
+          "id",
+          "sender",
+          "name",
+          "mime",
+          "size",
+          "pieces",
+          "done",
+          "received"
+        ],
+        "description": "A file in a Warp."
       }
     },
     "parameters": {
@@ -5233,6 +6151,21 @@
             "schema": {
               "type": "string"
             }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "E410": {
+        "description": "Gone",
+        "headers": {
+          "request-id": {
+            "$ref": "#/components/headers/RequestId"
           }
         },
         "content": {

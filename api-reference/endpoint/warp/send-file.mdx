@@ -1,0 +1,24 @@
+---
+title: "Send File"
+openapi: "api-reference/openapi.json POST /warp/{id}/files"
+---
+
+Start sending a file to the other person. The response says how many pieces to send with [`PUT /warp/{id}/files/{file}/pieces/{piece}`](/api-reference/endpoint/warp/upload-piece).
+
+## Behavior
+
+- Needs an API key with gallery access, like the gallery endpoints. Other keys get `403` with type `forbidden`, and team keys get `401`. See [Authentication](/authentication).
+- `size` is the whole file in bytes. Every piece is `piece_size` bytes (50 MiB) except the last, which holds the rest, so a file of 50 MiB or less is one piece.
+- You can send files before anyone connects. They wait in the Warp, and they are deleted if you [disconnect the guest](/api-reference/endpoint/warp/disconnect).
+- A file over your plan's per-file limit returns `413` with type `file_too_large`.
+- A file that would go over your weekly Warp allowance, counting what is left of files still arriving, returns `400` with type `quota_exceeded`, with `quota`, `used` and `resets_at`.
+- A Warp holds at most 1,000 files. After `expires_at`, no new file can start: `410` with type `ended`.
+
+## Example
+
+```bash
+curl -X POST "https://api.snipp.gg/warp/6f1c2a9e-4b7d-4e2a-9c3f-1d8e5b7a2c40/files" \
+  -H "api-key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "notes.pdf", "size": 184320, "mime": "application/pdf"}'
+```
