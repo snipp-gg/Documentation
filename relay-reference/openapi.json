@@ -4126,8 +4126,7 @@
                     "comments_enabled": true
                   },
                   "sharing": {
-                    "share_policy": "everyone",
-                    "follow_button": false
+                    "share_policy": "everyone"
                   }
                 }
               }
@@ -4224,9 +4223,6 @@
                           "following",
                           "nobody"
                         ]
-                      },
-                      "follow_button": {
-                        "type": "boolean"
                       }
                     }
                   },
@@ -4282,8 +4278,7 @@
                     "comments_enabled": true
                   },
                   "sharing": {
-                    "share_policy": "everyone",
-                    "follow_button": false
+                    "share_policy": "everyone"
                   }
                 }
               }
@@ -8494,15 +8489,10 @@
                   "nobody"
                 ],
                 "description": "Who can give you access to their private posts. `following` means only accounts you follow. Changing it does not remove access you already have."
-              },
-              "follow_button": {
-                "type": "boolean",
-                "description": "Adds a Follow on Snipp button under your post and profile links on Discord. Off by default."
               }
             },
             "required": [
-              "share_policy",
-              "follow_button"
+              "share_policy"
             ]
           }
         },
