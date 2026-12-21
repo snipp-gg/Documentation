@@ -4627,18 +4627,22 @@
             "items": {
               "type": "object",
               "required": [
-                "label",
                 "url"
               ],
               "properties": {
                 "label": {
                   "type": "string",
-                  "maxLength": 30
+                  "maxLength": 30,
+                  "description": "Needed unless the button has an emoji."
                 },
                 "url": {
                   "type": "string",
                   "maxLength": 512,
                   "description": "Up to 512 characters once `https://` is added."
+                },
+                "emoji": {
+                  "type": "string",
+                  "description": "One standard emoji shown before the label, like `🎮`. Custom Discord emoji are not supported. `©️`, `®️` and `™️` are saved as `©`, `®` and `™`."
                 }
               }
             }
