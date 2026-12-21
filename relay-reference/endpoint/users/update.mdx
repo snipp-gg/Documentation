@@ -24,6 +24,7 @@ Update your own profile. `id` must be `@me` or your own ID. Send only the fields
   - `title` (up to 60 characters) and `description` (up to 200): templates that accept `%{post_title}%`, `%{post_description}%`, `%{username}%` and `%{nickname}%`.
   - `theme_color`: a hex color such as `#F0B100`.
   - `small_text` (up to 50): the small site name line.
+  - `buttons`: up to 3 link buttons under the Discord link preview, each `{ "label": "...", "url": "..." }`. Labels are up to 30 characters. Links must point to snipp.gg, discord.com, discord.gg, youtube.com, youtu.be, tiktok.com, x.com, twitter.com, github.com, roblox.com, spotify.com, bsky.app, twitch.tv, steamcommunity.com or instagram.com, and are saved with `https://` added when left out, up to 512 characters in all.
 - `theme` must be one of `red`, `orange`, `amber`, `yellow`, `pastel_yellow`, `pastel_orange`, `lime`, `light_green`, `slime`, `green`, `emerald`, `teal`, `ice`, `cyan`, `sky`, `pastel_blue`, `blue`, `midnight_blue`, `indigo`, `light_violet`, `violet`, `purple`, `magenta`, `fuchsia`, `pastel_purple`, `light_pink`, `pink`, `rose`, `dark_rose` or `dynamic`. It is only visible to you.
 - On Free, sending `theme`, or `custom_embed` as anything but `null`, returns `403` with type `plan_required`. Free accounts can still clear an embed with `null`.
 - `avatar` and `banner` are not accepted here; use [Upload Avatar](/relay-reference/endpoint/users/upload-avatar) and [Upload Banner](/relay-reference/endpoint/users/upload-banner). `email` can only be changed on the website. Both return `400`.

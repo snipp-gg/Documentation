@@ -4126,7 +4126,8 @@
                     "comments_enabled": true
                   },
                   "sharing": {
-                    "share_policy": "everyone"
+                    "share_policy": "everyone",
+                    "follow_button": false
                   }
                 }
               }
@@ -4223,6 +4224,9 @@
                           "following",
                           "nobody"
                         ]
+                      },
+                      "follow_button": {
+                        "type": "boolean"
                       }
                     }
                   },
@@ -4278,7 +4282,8 @@
                     "comments_enabled": true
                   },
                   "sharing": {
-                    "share_policy": "everyone"
+                    "share_policy": "everyone",
+                    "follow_button": false
                   }
                 }
               }
@@ -7238,6 +7243,29 @@
           },
           "small_text": {
             "type": "string"
+          },
+          "buttons": {
+            "type": "array",
+            "maxItems": 3,
+            "description": "Link buttons under the Discord link preview. Links must point to a supported site: snipp.gg, discord.com, discord.gg, youtube.com, youtu.be, tiktok.com, x.com, twitter.com, github.com, roblox.com, spotify.com, bsky.app, twitch.tv, steamcommunity.com or instagram.com.",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "url"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 30
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 512,
+                  "description": "Up to 512 characters once `https://` is added."
+                }
+              }
+            }
           }
         },
         "description": "Custom embed settings. Keys are omitted when unset."
@@ -8458,10 +8486,15 @@
                   "nobody"
                 ],
                 "description": "Who can give you access to their private posts. `following` means only accounts you follow. Changing it does not remove access you already have."
+              },
+              "follow_button": {
+                "type": "boolean",
+                "description": "Adds a Follow on Snipp button under your post and profile links on Discord. Off by default."
               }
             },
             "required": [
-              "share_policy"
+              "share_policy",
+              "follow_button"
             ]
           }
         },

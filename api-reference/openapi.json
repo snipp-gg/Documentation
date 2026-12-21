@@ -4615,6 +4615,29 @@
           },
           "small_text": {
             "type": "string"
+          },
+          "buttons": {
+            "type": "array",
+            "maxItems": 3,
+            "description": "Link buttons under the Discord link preview. Links must point to a supported site: snipp.gg, discord.com, discord.gg, youtube.com, youtu.be, tiktok.com, x.com, twitter.com, github.com, roblox.com, spotify.com, bsky.app, twitch.tv, steamcommunity.com or instagram.com.",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "url"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 30
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 512,
+                  "description": "Up to 512 characters once `https://` is added."
+                }
+              }
+            }
           }
         },
         "description": "Custom embed settings. Keys are omitted when unset."
