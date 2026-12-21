@@ -4616,6 +4616,10 @@
           "small_text": {
             "type": "string"
           },
+          "show_avatar": {
+            "type": "boolean",
+            "description": "Shows your avatar beside the text in Discord link previews. Off when omitted."
+          },
           "buttons": {
             "type": "array",
             "maxItems": 3,
