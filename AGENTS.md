@@ -1,29 +1,14 @@
-> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project.
-> For Mintlify product knowledge (components, configuration, writing standards),
-> install the Mintlify skill: `npx skills add https://mintlify.com/docs`
+# Snipp documentation
 
-# Documentation project instructions
+- This is the Snipp.gg documentation, built on [Mintlify](https://mintlify.com): guides, SDKs, the Discord bot, and the API and Relay references.
+- Pages are MDX files with YAML frontmatter. Navigation and settings live in `docs.json`.
+- `mint broken-links` checks links.
 
-## About this project
+## Style
 
-- This is the Snipp.gg API documentation, built on [Mintlify](https://mintlify.com)
-- Pages are MDX files with YAML frontmatter
-- Configuration lives in `docs.json`
-- Run `mint dev` to preview locally
-- Run `mint broken-links` to check links
-
-## Terminology
-
-Add product-specific terms and preferred usage (e.g. use "workspace" not "project").
-
-## Style preferences
-
-- Use active voice and second person ("you")
-- Keep sentences concise: one idea per sentence
-- Use sentence case for headings
-- Bold for UI elements: Click **Settings**
-- Code formatting for file names, commands, paths, and code references
-
-## Content boundaries
-
-Define what should and shouldn't be documented (e.g. don't document internal admin features).
+- Use active voice and second person ("you").
+- Keep sentences concise: one idea per sentence.
+- Use American spelling and no em dashes.
+- Reuse the section names the reference pages share: `## Behavior`, `## Responses`, `## Examples`, `## Errors`.
+- Bold for UI elements: Click **Settings**.
+- Code formatting for file names, commands, paths, and code references.
