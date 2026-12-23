@@ -14,6 +14,7 @@ Snipp's own domains, like `screenshott.ing`, are available on every plan. Connec
 | `snipp.gg` (default) | `https://snipp.gg/p/{code}` |
 | A Snipp domain, like `screenshott.ing` | `https://screenshott.ing/{code}` |
 | Your own domain | `https://i.example.com/{code}` |
+| Your own domain, with a [custom link](#custom-links) | `https://i.example.com/{slug}` |
 
 Every link domain redirects to `https://snipp.gg/p/{code}`, so the post always opens on Snipp and the address bar shows `snipp.gg` after the redirect. Every domain opens every post, and changing your link domain never breaks links you already shared.
 
@@ -43,9 +44,37 @@ Removing the domain in settings stops every link shared on it from working.
 
 If your Plus or Ultra plan ends, a link domain set to your own domain goes back to `snipp.gg`. Your domain stays connected for 30 days, so links already shared on it keep working, and you can pick it again if you resubscribe. After 30 days it is removed, and links shared on it stop working.
 
+## Custom Links
+
+While your own domain is your link domain, a post can have a readable link on it, like `https://i.example.com/my-post`, instead of its code. Set one in **Edit Post**, or send `slug` when you [upload](/api-reference/endpoint/upload) or [update](/api-reference/endpoint/posts/update) a post.
+
+- A custom link is up to 100 letters, numbers, dashes, dots, underscores and slashes, with at most four slashes. Each part between slashes starts and ends with a letter or number. `robots.txt`, `favicon.ico`, `sitemap.xml` and anything under `cdn-cgi` are reserved. It is saved in lowercase, and links open in any case.
+- It is an extra name. The link with the code keeps working on every domain.
+- Two of your posts cannot use the same custom link. Changing or clearing one stops the old one from working at once.
+- Custom links only exist on your own domain, never on `snipp.gg` or a Snipp domain, and team posts cannot have one.
+
+### Link Pattern
+
+Set a **Link Pattern** in **Settings** under **Domains** to give every new post a custom link automatically, wherever it is uploaded from: the site, ShareX, the API, Relay or the Discord bot. A `slug` sent with an upload wins over the pattern.
+
+| Variable | Becomes |
+|----------|---------|
+| `%{post_title}%` | The post's title, like `my-title`. Letters outside a to z are dropped or simplified. |
+| `%{date}%` | `2026-12-23` |
+| `%{year}%`, `%{month}%`, `%{day}%` | `2026`, `12`, `23` |
+| `%{time}%` | `19-17-18` |
+| `%{random}%` | 8 random letters and numbers |
+
+`%{date}%/%{post_title}%` gives `https://i.example.com/2026-12-23/my-title`. Dates and times are in UTC.
+
+- Unlisted and private posts get a random part at the end unless the pattern has `%{random}%`, so their links stay hard to guess. The link is made once, when the post is created. A public post that later becomes unlisted keeps its readable link, so anyone who guesses it can open the post. Change the link if that matters to you.
+- When a link is already taken, the next post gets `-2`, `-3` and so on.
+- When nothing is left, like a pattern of only `%{post_title}%` on a post without a title, the post keeps its code.
+- Changing the pattern affects new posts only.
+
 ## API, Relay, and SDKs
 
-There is nothing to configure. `post.url` in every API and Relay response, including uploads, uses the link domain of the account the key belongs to. Team keys, and `GET /gifs`, which takes no key, always return `snipp.gg` links. A link domain change can take up to a minute to reach API and Relay responses.
+There is nothing to configure. `post.url` in every API and Relay response, including uploads, uses the link domain of the account the key belongs to, and the custom link of your own posts that have one while your own domain is your link domain. Team keys, and `GET /gifs`, which takes no key, always return `snipp.gg` links. A link domain change can take up to a minute to reach API and Relay responses.
 
 ShareX and XerahS configs downloaded from Snipp copy `post.url`, so they pick up your link domain automatically. The top-level `url` on an upload, and `files[].url`, are direct file links on `i.snipp.gg` and are not affected.
 

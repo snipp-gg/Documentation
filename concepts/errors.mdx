@@ -41,6 +41,7 @@ Successful responses never carry `error`, `message` or `success` keys. Any `2xx`
 | `unsupported_type` | `400` | The file type is not supported, or cannot be converted to the requested format. |
 | `upload_failed` | `400` | Every file in a multi-file upload failed. See [Partial upload failures](#partial-upload-failures). |
 | `not_found` | `404` | The resource does not exist, or you cannot see it. Unknown paths return this too. |
+| `conflict` | `409` | The value is already in use: another of your posts has this `slug`. |
 | `method_not_allowed` | `405` | The path exists but not with this method. The `Allow` header lists the methods it accepts. |
 | `ended` | `410` | The [Warp](/api-reference/endpoint/warp/open) has ended. Open a new one. |
 | `file_too_large` | `413` | A file, or the whole request, is larger than your plan allows. |

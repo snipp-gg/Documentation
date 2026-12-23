@@ -27,13 +27,15 @@ Preferences are set on the website or with [Update Preferences](/relay-reference
 | `file` | Yes | The file. Repeat the field for up to `limits.max_files` files: 10 on Free, 50 on Plus, no limit on Ultra and team keys. |
 | `title` | No | Up to 30 characters. Longer titles return `400`. |
 | `description` | No | Up to 200 characters. Longer descriptions return `400`. |
+| `slug` | No | A [custom link](/concepts/custom-domains#custom-links) for the post, like `my-post` or `2026/trip`. Up to 100 letters, numbers, dashes, dots, underscores and slashes (at most four). Each part between slashes starts and ends with a letter or number. It is saved in lowercase. |
 
 ## Behavior
 
 - **One file:** creates one post. `post-type` is ignored.
 - **Two or more files:** creates one album post, or one post per file with `post-type: individual`.
 - **Response shape:** when one post is created the body is `{url, post}`, where `url` is the direct URL of the post's first file (`post.files[0].url`). When several posts are created (`individual`), the body is `{posts}`. An album where only one file survived also returns `{url, post}`.
-- **`url` and `post.url`:** the top-level `url` is the direct file on `i.snipp.gg`. `post.url` is the share page, `https://snipp.gg/p/{code}`, or `https://{domain}/{code}` when the account has picked another [link domain](/concepts/custom-domains).
+- **`url` and `post.url`:** the top-level `url` is the direct file on `i.snipp.gg`. `post.url` is the share page, `https://snipp.gg/p/{code}`, or `https://{domain}/{code}` when the account has picked another [link domain](/concepts/custom-domains). A post with a custom link returns `https://{domain}/{slug}`.
+- **Custom links:** `slug` works while your own domain is your link domain. A valid one is ignored otherwise and with a team key. An invalid `slug` always returns `400`, one that another of your posts uses returns `409` with type `conflict`, and one sent with several files and `post-type: individual` returns `400`. Without it, a post gets its link from your [Link Pattern](/concepts/custom-domains#link-pattern), if you set one. `post.slug` is the custom link the post ended up with, or `null`. Nothing random is added to an explicit `slug`, so pick one that is hard to guess for an unlisted post.
 - **Private posts:** file URLs are signed and expire after 24 hours. Fetch the post again with [`GET /posts/{code}`](/relay-reference/endpoint/posts/get) for fresh ones.
 - **Going private later:** `post-private-after-seconds` turns the post private when the time is up, within about a minute. Nothing is deleted: the post stays in your gallery, its share page closes to everyone without access, and its file URLs stop working unsigned. `post.private_at` is when it switches, or `null`. The header has no effect on a private post or with a team key. Change or cancel it with [`PATCH /posts/{code}`](/relay-reference/endpoint/posts/update).
 - **Files (Ultra and team keys):** archives, audio and PDFs are stored as-is and their URLs are always signed, whatever the privacy. A post that contains one is never public: if any file in the request is one of these, `post-privacy: public` is applied as `unlisted` to every post the request creates. See [File Types](/concepts/file-types#files-ultra).
@@ -52,7 +54,7 @@ Preferences are set on the website or with [Update Preferences](/relay-reference
 
 One request carries at most 50 GB. For bigger files, or to resend one piece instead of the whole file when a connection drops, send the file in pieces to the same `POST /upload`:
 
-1. **First piece:** the first 50 MiB in `file`, with `chunk-index: 0` and `file-size` set to the size of the whole file, plus any of `post-privacy`, `post-private-after-seconds`, `include-metadata` and `post-priority`, and the `title` and `description` fields. The response is `200` with `upload.id` and `upload.region`, or `202` as for the last piece when the whole file fits in this one. The file type, your weekly quota and the server's free space are checked here, so a file that cannot be stored is refused before you send the rest. The whole size is held against your weekly quota until the upload finishes, and anything it did not use is returned.
+1. **First piece:** the first 50 MiB in `file`, with `chunk-index: 0` and `file-size` set to the size of the whole file, plus any of `post-privacy`, `post-private-after-seconds`, `include-metadata` and `post-priority`, and the `title`, `description` and `slug` fields. The response is `200` with `upload.id` and `upload.region`, or `202` as for the last piece when the whole file fits in this one. The file type, your weekly quota and the server's free space are checked here, so a file that cannot be stored is refused before you send the rest. A `slug` is checked here too; if another of your posts takes it before the upload finishes, the post is saved without it. The whole size is held against your weekly quota until the upload finishes, and anything it did not use is returned.
 2. **Middle pieces:** each 50 MiB piece with its `chunk-index` and `upload-id`, in any order and several at a time. Each returns `200`, and a failed piece can be sent again.
 3. **Last piece:** send it once every other piece has returned `200`. The response is `202` with `upload.status: processing`. If a piece is missing, it is `400` with `Missing chunks.` and their indexes in `missing`: send those, then the last piece again.
 4. **Result:** poll [`GET /upload/{id}`](/relay-reference/endpoint/get-upload) every few seconds until it returns the usual `{url, post}`, or the error the upload ended with.
@@ -139,6 +141,7 @@ One file:
       "plan": "plus"
     },
     "liked": false,
+    "slug": null,
     "private_at": null,
     "moderated": false,
     "restricted": false
@@ -185,6 +188,7 @@ A private upload. The file URLs are signed:
       "plan": "plus"
     },
     "liked": false,
+    "slug": null,
     "private_at": null,
     "moderated": false,
     "restricted": false
@@ -240,6 +244,7 @@ An album:
       "plan": "plus"
     },
     "liked": false,
+    "slug": null,
     "private_at": null,
     "moderated": false,
     "restricted": false
@@ -286,6 +291,7 @@ Individual posts, where the third file went over the weekly quota:
         "plan": "plus"
       },
       "liked": false,
+      "slug": null,
       "private_at": null,
       "moderated": false,
       "restricted": false
@@ -324,6 +330,7 @@ Individual posts, where the third file went over the weekly quota:
         "plan": "plus"
       },
       "liked": false,
+      "slug": null,
       "private_at": null,
       "moderated": false,
       "restricted": false
@@ -375,13 +382,14 @@ Every file failed:
 
 | Status | Type | When |
 |--------|------|------|
-| `400` | `invalid_request` | Bad header value, no file, more files than your plan allows, title or description too long, or a corrupt video |
+| `400` | `invalid_request` | Bad header value, no file, more files than your plan allows, title or description too long, an invalid `slug`, a `slug` with several files and `post-type: individual`, or a corrupt video |
 | `400` | `unsupported_type` | The only file is not a supported type |
 | `400` | `quota_exceeded` | The only file would exceed your weekly quota |
 | `400` | `upload_failed` | Every file of a multi-file request failed |
 | `401` | `unauthorized` | Missing or invalid key |
 | `403` | `suspended` | Your account, or the team owner's, is suspended |
 | `403` | `forbidden` | The team's subscription has lapsed |
+| `409` | `conflict` | Another of your posts already uses this `slug` |
 | `413` | `file_too_large` | The only file is over your limit, or the declared request size is |
 | `429` | `rate_limited` | More than 20 uploads in 30 seconds |
 | `500` | `internal` | The upload could not be saved |

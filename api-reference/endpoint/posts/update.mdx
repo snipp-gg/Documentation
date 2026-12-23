@@ -3,7 +3,7 @@ title: "Update Post"
 openapi: "api-reference/openapi.json PATCH /posts/{code}"
 ---
 
-Change a post's title, description or privacy, or set when it goes private. Send only the fields you want to change.
+Change a post's title, description, privacy or custom link, or set when it goes private. Send only the fields you want to change.
 
 ## Body
 
@@ -13,6 +13,7 @@ Change a post's title, description or privacy, or set when it goes private. Send
 | `description` | string or null | Up to 200 characters. `""` or `null` clears it. |
 | `privacy` | string | `public`, `unlisted` or `private`. |
 | `private_after_seconds` | integer | Switches an `unlisted` or `public` post to private this long from now: `3600`, `86400`, `604800` or `2592000`. A new value restarts the timer, `0` turns it off. |
+| `slug` | string or null | The post's [custom link](/concepts/custom-domains#custom-links). Up to 100 letters, numbers, dashes, dots, underscores and slashes (at most four). Each part between slashes starts and ends with a letter or number. `""` or `null` clears it. |
 
 ## Behavior
 
@@ -24,6 +25,7 @@ Change a post's title, description or privacy, or set when it goes private. Send
 - A restricted post cannot be made public and returns `403` with type `forbidden`. It can still switch between `private` and `unlisted`.
 - A post that contains a file (an archive, audio or PDF) cannot be made public either, and returns `403` with type `forbidden` and `Posts with files cannot be made public.`
 - **`private_after_seconds`** needs a post that is `unlisted` or `public` after this request; otherwise it returns `400`. `private_at` in the response is when the post switches. Making the post private clears the timer, and moving between `unlisted` and `public` keeps it. When it switches, nothing is deleted and nobody is notified. A team post accepts only `0`; any other value returns `403`.
+- **`slug`** needs your own domain as your link domain, and a personal post; otherwise it returns `403`. One that another of your posts uses returns `409` with type `conflict`. The old custom link stops working at once, and the link with the code always keeps working. Clearing it is always allowed.
 - Team posts are always private. Sending `privacy: private` on a team post is accepted and changes nothing; any other value returns `403`.
 - Making a post public runs the same automatic scan as a new upload.
 - The response is the full updated post.
@@ -85,6 +87,7 @@ curl -X PATCH "https://api.snipp.gg/posts/AbCd1234" \
       "plan": "plus"
     },
     "liked": false,
+    "slug": null,
     "private_at": null,
     "moderated": false,
     "restricted": false
@@ -96,10 +99,11 @@ curl -X PATCH "https://api.snipp.gg/posts/AbCd1234" \
 
 | Status | Type | When |
 |--------|------|------|
-| `400` | `invalid_request` | No fields, a field of the wrong type, text over the limit, an invalid `privacy` or `private_after_seconds`, or a timer on a private post |
+| `400` | `invalid_request` | No fields, a field of the wrong type, text over the limit, an invalid `privacy`, `private_after_seconds` or `slug`, or a timer on a private post |
 | `401` | `unauthorized` | Missing or invalid key |
-| `403` | `forbidden` | Not your post, no gallery access, a restricted post made public, a team post made non-private, or a timer on a team post |
+| `403` | `forbidden` | Not your post, no gallery access, a restricted post made public, a team post made non-private, a timer on a team post, or a `slug` without your own domain as your link domain |
 | `403` | `moderated` | The post is moderated |
 | `403` | `suspended` | Your account is suspended |
 | `404` | `not_found` | No such post |
+| `409` | `conflict` | Another of your posts already uses this `slug` |
 | `429` | `rate_limited` | More than 20 edits in 30 seconds |

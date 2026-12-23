@@ -12,7 +12,7 @@ Fetch a post by its share code.
 - `files[].name` is what [Delete File](/api-reference/endpoint/posts/delete-file) takes.
 - `files[].thumbnail_url` is a still frame for videos uploaded with [`POST /upload`](/api-reference/endpoint/upload), and `null` otherwise. `width`, `height`, `size` and `mime_type` are `null` when unknown.
 - `liked` is whether you have liked the post.
-- `private_at`, `moderated` and `restricted` are only present when you own the post. `private_at` is when the post switches to private, or `null` when it will not. A restricted post keeps its privacy, is hidden from Discover and profiles, and cannot be made public.
+- `slug`, `private_at`, `moderated` and `restricted` are only present when you own the post. `slug` is the post's [custom link](/concepts/custom-domains#custom-links), or `null`. `private_at` is when the post switches to private, or `null` when it will not. A restricted post keeps its privacy, is hidden from Discover and profiles, and cannot be made public.
 - **Who can see what:**
   - Drafts are visible only to their owner.
   - Private posts are visible to their owner and to users the owner has given access to.
@@ -69,6 +69,7 @@ Your own post:
       "plan": "plus"
     },
     "liked": false,
+    "slug": null,
     "private_at": null,
     "moderated": false,
     "restricted": false
@@ -76,7 +77,7 @@ Your own post:
 }
 ```
 
-Someone else's post. `private_at`, `moderated` and `restricted` are omitted:
+Someone else's post. `slug`, `private_at`, `moderated` and `restricted` are omitted:
 
 ```json
 {
@@ -163,6 +164,7 @@ An album:
       "plan": "plus"
     },
     "liked": false,
+    "slug": null,
     "private_at": null,
     "moderated": false,
     "restricted": false
@@ -207,6 +209,7 @@ A team post:
       "plan": "plus"
     },
     "liked": null,
+    "slug": null,
     "private_at": null,
     "moderated": false,
     "restricted": false

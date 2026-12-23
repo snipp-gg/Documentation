@@ -1698,6 +1698,11 @@
                     "type": "string",
                     "maxLength": 200,
                     "description": "Up to 200 characters."
+                  },
+                  "slug": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "description": "Custom link for the post. Up to 100 letters, numbers, dashes, dots, underscores and slashes (at most four). Each part between slashes starts and ends with a letter or number. An invalid one returns `400`. A valid one has no effect unless your own domain is your link domain."
                   }
                 },
                 "required": [
@@ -1808,6 +1813,7 @@
                           "plan": "plus"
                         },
                         "liked": false,
+                        "slug": null,
                         "private_at": null,
                         "moderated": false,
                         "restricted": false
@@ -1861,6 +1867,7 @@
                           "plan": "plus"
                         },
                         "liked": false,
+                        "slug": null,
                         "private_at": null,
                         "moderated": false,
                         "restricted": false
@@ -1905,6 +1912,7 @@
                             "plan": "plus"
                           },
                           "liked": false,
+                          "slug": null,
                           "private_at": null,
                           "moderated": false,
                           "restricted": false
@@ -1943,6 +1951,7 @@
                             "plan": "plus"
                           },
                           "liked": false,
+                          "slug": null,
                           "private_at": null,
                           "moderated": false,
                           "restricted": false
@@ -2002,6 +2011,9 @@
           },
           "405": {
             "$ref": "#/components/responses/E405"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
           },
           "413": {
             "$ref": "#/components/responses/E413"
@@ -2138,6 +2150,7 @@
                           "plan": "plus"
                         },
                         "liked": false,
+                        "slug": null,
                         "private_at": null,
                         "moderated": false,
                         "restricted": false
@@ -2237,6 +2250,7 @@
                         "plan": "plus"
                       },
                       "liked": false,
+                      "slug": null,
                       "private_at": null,
                       "moderated": false,
                       "restricted": false
@@ -2275,6 +2289,7 @@
                         "plan": "plus"
                       },
                       "liked": false,
+                      "slug": null,
                       "private_at": null,
                       "moderated": false,
                       "restricted": false
@@ -2376,6 +2391,7 @@
                           "plan": "plus"
                         },
                         "liked": false,
+                        "slug": null,
                         "private_at": null,
                         "moderated": false,
                         "restricted": false,
@@ -2470,6 +2486,7 @@
                           "plan": "plus"
                         },
                         "liked": null,
+                        "slug": null,
                         "private_at": null,
                         "moderated": false,
                         "restricted": false
@@ -2505,7 +2522,7 @@
       },
       "patch": {
         "summary": "Update Post",
-        "description": "Change a post's title, description or privacy, or set when it goes private. Relay also accepts `priority`, `access` and `comments_enabled`.",
+        "description": "Change a post's title, description, privacy or custom link, or set when it goes private. Relay also accepts `priority`, `access` and `comments_enabled`.",
         "operationId": "updatePost",
         "parameters": [
           {
@@ -2549,6 +2566,12 @@
                       2592000
                     ],
                     "description": "Switches an `unlisted` or `public` post to private this many seconds from now. A new value restarts the timer, `0` turns it off."
+                  },
+                  "slug": {
+                    "type": "string",
+                    "maxLength": 100,
+                    "description": "The post's custom link. Up to 100 letters, numbers, dashes, dots, underscores and slashes (at most four). Each part between slashes starts and ends with a letter or number. Empty string or `null` clears it. Needs your own domain as your link domain.",
+                    "nullable": true
                   },
                   "priority": {
                     "type": "boolean",
@@ -2634,6 +2657,7 @@
                       "plan": "plus"
                     },
                     "liked": false,
+                    "slug": null,
                     "private_at": null,
                     "moderated": false,
                     "restricted": false,
@@ -2676,6 +2700,9 @@
           },
           "405": {
             "$ref": "#/components/responses/E405"
+          },
+          "409": {
+            "$ref": "#/components/responses/E409"
           },
           "429": {
             "$ref": "#/components/responses/E429"
@@ -2913,6 +2940,7 @@
                           "plan": "plus"
                         },
                         "liked": false,
+                        "slug": null,
                         "private_at": null,
                         "moderated": false,
                         "restricted": false
@@ -2965,6 +2993,7 @@
                           "plan": "plus"
                         },
                         "liked": false,
+                        "slug": null,
                         "private_at": null,
                         "moderated": false,
                         "restricted": false
@@ -7121,6 +7150,7 @@
           "chat_off",
           "slow_mode",
           "not_found",
+          "conflict",
           "ended",
           "method_not_allowed",
           "file_too_large",
@@ -7612,7 +7642,7 @@
           },
           "url": {
             "type": "string",
-            "description": "Share page, `https://snipp.gg/p/{code}`. When the account has picked another link domain, `https://{domain}/{code}` instead."
+            "description": "Share page, `https://snipp.gg/p/{code}`. When the account has picked another link domain, `https://{domain}/{code}` instead, or `https://{domain}/{slug}` for your own post with a custom link while your own domain is your link domain."
           },
           "title": {
             "type": "string",
@@ -7675,6 +7705,11 @@
           "liked": {
             "type": "boolean",
             "description": "You liked the post. `null` on team posts.",
+            "nullable": true
+          },
+          "slug": {
+            "type": "string",
+            "description": "The post's [custom link](/concepts/custom-domains#custom-links) on your own domain, or `null`. Owner only. Omitted for everyone else.",
             "nullable": true
           },
           "private_at": {
@@ -9227,6 +9262,21 @@
             "schema": {
               "type": "string"
             }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "E409": {
+        "description": "Conflict",
+        "headers": {
+          "request-id": {
+            "$ref": "#/components/headers/RequestId"
           }
         },
         "content": {
