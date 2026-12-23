@@ -35,7 +35,7 @@ If your DNS is hosted on Cloudflare, set the record's proxy status to **DNS only
 4. Once the status shows **Active**, pick the domain as your **Link Domain**.
 
 <Note>
-Use a subdomain if you can. A bare domain like `example.com` only works if your DNS provider allows a CNAME or ALIAS record on it. Most providers then answer with IP addresses instead of the CNAME, so **Settings** → **Domains** also shows a TXT record that lets Snipp verify the domain. Add it when it is shown, and keep both records in place.
+Use a subdomain. A bare domain like `example.com` only works if its DNS is hosted on Cloudflare. Other DNS providers answer with IP addresses instead of the CNAME, so Snipp cannot verify the domain and refuses it.
 </Note>
 
 Every path on a connected domain redirects to Snipp, so dedicate the subdomain to Snipp links. Keep the CNAME record in place: if it is removed, links on the domain stop working until it is restored, and a domain that stays unreachable is eventually disconnected.
