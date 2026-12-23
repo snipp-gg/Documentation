@@ -11,6 +11,7 @@ Upload between 1 and 10 files in one request on Free or up to 50 on Plus. Ultra 
 |--------|----------|-------------|
 | `api-key` | Yes | Your API key, or a [team access key](/authentication#team-access-keys) |
 | `post-privacy` | No | `public`, `unlisted` or `private`. Omitted means `private`. Any other value returns `400`. |
+| `post-private-after-seconds` | No | Switches an `unlisted` or `public` post to private after `3600` (1 hour), `86400` (1 day), `604800` (7 days) or `2592000` (30 days). `0` or omitted means never. Any other value returns `400`. |
 | `post-type` | No | `album` (default) or `individual`. Only matters for two or more files. |
 | `include-metadata` | No | `true` keeps file metadata, `false` strips it. Omitted, follows your Include Metadata preference, which is off by default. |
 | `post-priority` | No | `true` puts videos on priority (adaptive) streaming, subject to your remaining priority minutes, and `false` opts them out. Omitted, follows your Adaptive Streaming preference, which is on by default. |
@@ -34,6 +35,7 @@ Preferences are set on the website or with [Update Preferences](/relay-reference
 - **Response shape:** when one post is created the body is `{url, post}`, where `url` is the direct URL of the post's first file (`post.files[0].url`). When several posts are created (`individual`), the body is `{posts}`. An album where only one file survived also returns `{url, post}`.
 - **`url` and `post.url`:** the top-level `url` is the direct file on `i.snipp.gg`. `post.url` is the share page, `https://snipp.gg/p/{code}`, or `https://{domain}/{code}` when the account has picked another [link domain](/concepts/custom-domains).
 - **Private posts:** file URLs are signed and expire after 24 hours. Fetch the post again with [`GET /posts/{code}`](/api-reference/endpoint/posts/get) for fresh ones.
+- **Going private later:** `post-private-after-seconds` turns the post private when the time is up, within about a minute. Nothing is deleted: the post stays in your gallery, its share page closes to everyone without access, and its file URLs stop working unsigned. `post.private_at` is when it switches, or `null`. The header has no effect on a private post or with a team key. Change or cancel it with [`PATCH /posts/{code}`](/api-reference/endpoint/posts/update).
 - **Files (Ultra and team keys):** archives, audio and PDFs are stored as-is and their URLs are always signed, whatever the privacy. A post that contains one is never public: if any file in the request is one of these, `post-privacy: public` is applied as `unlisted` to every post the request creates. See [File Types](/concepts/file-types#files-ultra).
 - **Videos:** `.mp4`, `.mov` and `.mkv` are remuxed to MP4 with `+faststart`, so `.mov` and `.mkv` come back with an `.mp4` name. A file that cannot be remuxed is rejected as corrupt. Uploaded videos get a thumbnail in `files[].thumbnail_url`. See [File Types](/concepts/file-types).
 - **Metadata:** stripped unless `include-metadata` is `true`, or is left out while your Include Metadata preference is on. PNG, JPG, WebP and GIF are stripped at any size without re-encoding, so pixels are untouched; JPG and WebP keep their orientation and GIF keeps its animation. Videos lose container metadata during the remux.
@@ -50,7 +52,7 @@ Preferences are set on the website or with [Update Preferences](/relay-reference
 
 One request carries at most 50 GB. For bigger files, or to resend one piece instead of the whole file when a connection drops, send the file in pieces to the same `POST /upload`:
 
-1. **First piece:** the first 50 MiB in `file`, with `chunk-index: 0` and `file-size` set to the size of the whole file, plus any of `post-privacy`, `include-metadata` and `post-priority`, and the `title` and `description` fields. The response is `200` with `upload.id` and `upload.region`, or `202` as for the last piece when the whole file fits in this one. The file type, your weekly quota and the server's free space are checked here, so a file that cannot be stored is refused before you send the rest. The whole size is held against your weekly quota until the upload finishes, and anything it did not use is returned.
+1. **First piece:** the first 50 MiB in `file`, with `chunk-index: 0` and `file-size` set to the size of the whole file, plus any of `post-privacy`, `post-private-after-seconds`, `include-metadata` and `post-priority`, and the `title` and `description` fields. The response is `200` with `upload.id` and `upload.region`, or `202` as for the last piece when the whole file fits in this one. The file type, your weekly quota and the server's free space are checked here, so a file that cannot be stored is refused before you send the rest. The whole size is held against your weekly quota until the upload finishes, and anything it did not use is returned.
 2. **Middle pieces:** each 50 MiB piece with its `chunk-index` and `upload-id`, in any order and several at a time. Each returns `200`, and a failed piece can be sent again.
 3. **Last piece:** send it once every other piece has returned `200`. The response is `202` with `upload.status: processing`. If a piece is missing, it is `400` with `Missing chunks.` and their indexes in `missing`: send those, then the last piece again.
 4. **Result:** poll [`GET /upload/{id}`](/api-reference/endpoint/get-upload) every few seconds until it returns the usual `{url, post}`, or the error the upload ended with.
@@ -136,6 +138,7 @@ One file:
       "plan": "plus"
     },
     "liked": false,
+    "private_at": null,
     "moderated": false,
     "restricted": false
   }
@@ -180,6 +183,7 @@ A private upload. The file URLs are signed:
       "plan": "plus"
     },
     "liked": false,
+    "private_at": null,
     "moderated": false,
     "restricted": false
   }
@@ -233,6 +237,7 @@ An album:
       "plan": "plus"
     },
     "liked": false,
+    "private_at": null,
     "moderated": false,
     "restricted": false
   }
@@ -277,6 +282,7 @@ Individual posts, where the third file went over the weekly quota:
         "plan": "plus"
       },
       "liked": false,
+      "private_at": null,
       "moderated": false,
       "restricted": false
     },
@@ -313,6 +319,7 @@ Individual posts, where the third file went over the weekly quota:
         "plan": "plus"
       },
       "liked": false,
+      "private_at": null,
       "moderated": false,
       "restricted": false
     }

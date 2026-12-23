@@ -373,6 +373,23 @@
             }
           },
           {
+            "name": "post-private-after-seconds",
+            "in": "header",
+            "required": false,
+            "description": "Switches an `unlisted` or `public` post to private after this many seconds. `0` or omitted means never. No effect on a private post or with a team key.",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                3600,
+                86400,
+                604800,
+                2592000
+              ],
+              "default": 0
+            }
+          },
+          {
             "name": "post-type",
             "in": "header",
             "required": false,
@@ -556,6 +573,7 @@
                           "plan": "plus"
                         },
                         "liked": false,
+                        "private_at": null,
                         "moderated": false,
                         "restricted": false
                       }
@@ -607,6 +625,7 @@
                           "plan": "plus"
                         },
                         "liked": false,
+                        "private_at": null,
                         "moderated": false,
                         "restricted": false
                       }
@@ -649,6 +668,7 @@
                             "plan": "plus"
                           },
                           "liked": false,
+                          "private_at": null,
                           "moderated": false,
                           "restricted": false
                         },
@@ -685,6 +705,7 @@
                             "plan": "plus"
                           },
                           "liked": false,
+                          "private_at": null,
                           "moderated": false,
                           "restricted": false
                         }
@@ -878,6 +899,7 @@
                           "plan": "plus"
                         },
                         "liked": false,
+                        "private_at": null,
                         "moderated": false,
                         "restricted": false
                       }
@@ -975,6 +997,7 @@
                         "plan": "plus"
                       },
                       "liked": false,
+                      "private_at": null,
                       "moderated": false,
                       "restricted": false
                     },
@@ -1011,6 +1034,7 @@
                         "plan": "plus"
                       },
                       "liked": false,
+                      "private_at": null,
                       "moderated": false,
                       "restricted": false
                     }
@@ -1110,6 +1134,7 @@
                           "plan": "plus"
                         },
                         "liked": false,
+                        "private_at": null,
                         "moderated": false,
                         "restricted": false
                       }
@@ -1190,6 +1215,7 @@
                           "plan": "plus"
                         },
                         "liked": null,
+                        "private_at": null,
                         "moderated": false,
                         "restricted": false
                       }
@@ -1224,7 +1250,7 @@
       },
       "patch": {
         "summary": "Update Post",
-        "description": "Change a post's title, description or privacy.",
+        "description": "Change a post's title, description or privacy, or set when it goes private.",
         "operationId": "updatePost",
         "parameters": [
           {
@@ -1257,6 +1283,17 @@
                       "unlisted",
                       "private"
                     ]
+                  },
+                  "private_after_seconds": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      3600,
+                      86400,
+                      604800,
+                      2592000
+                    ],
+                    "description": "Switches an `unlisted` or `public` post to private this many seconds from now. A new value restarts the timer, `0` turns it off."
                   }
                 }
               },
@@ -1322,6 +1359,7 @@
                       "plan": "plus"
                     },
                     "liked": false,
+                    "private_at": null,
                     "moderated": false,
                     "restricted": false
                   }
@@ -1579,6 +1617,7 @@
                           "plan": "plus"
                         },
                         "liked": false,
+                        "private_at": null,
                         "moderated": false,
                         "restricted": false
                       }
@@ -1629,6 +1668,7 @@
                           "plan": "plus"
                         },
                         "liked": false,
+                        "private_at": null,
                         "moderated": false,
                         "restricted": false
                       },
@@ -4959,6 +4999,12 @@
           "liked": {
             "type": "boolean",
             "description": "You liked the post. `null` on team posts.",
+            "nullable": true
+          },
+          "private_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the post switches to private, or `null` when it will not. Owner only. Omitted for everyone else.",
             "nullable": true
           },
           "moderated": {

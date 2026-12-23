@@ -9,7 +9,7 @@ List a user's public posts, newest first. Use `@me` for your own.
 
 - Only public posts are returned. Unlisted, private, draft, team, moderated and restricted posts never appear, including on `@me`. To list all of your own posts, use [`GET /posts`](/relay-reference/endpoint/posts/list).
 - Results are [paginated](/concepts/pagination): pass `limit` (1 to 100, default 30) and the previous page's `next_cursor` as `cursor`.
-- Each item is a full post object. `liked` is whether you have liked it. `moderated` and `restricted` only appear on your own posts.
+- Each item is a full post object. `liked` is whether you have liked it. `private_at`, `moderated` and `restricted` only appear on your own posts.
 - If the user is suspended, the response is `403` with type `suspended`. If the user has blocked you, it is `403` with type `blocked`.
 - Shares a rate limit bucket with [`GET /posts/{code}`](/relay-reference/endpoint/posts/get).
 
