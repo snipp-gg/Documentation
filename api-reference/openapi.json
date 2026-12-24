@@ -4970,7 +4970,7 @@
           },
           "url": {
             "type": "string",
-            "description": "Share page, `https://snipp.gg/p/{code}`. When the account has picked another link domain, `https://{domain}/{code}` instead, or `https://{domain}/{slug}` for your own post with a custom link while your own domain is your link domain."
+            "description": "Share page, `https://snipp.gg/p/{code}`. For your own posts, when the account has picked another link domain, `https://{domain}/{code}` instead, or `https://{domain}/{slug}` for a post with a custom link while your own domain is your link domain."
           },
           "title": {
             "type": "string",
