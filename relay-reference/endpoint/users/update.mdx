@@ -20,18 +20,42 @@ Update your own profile. `id` must be `@me` or your own ID. Send only the fields
 
 - Send a JSON body. A body with nothing to change returns `400`.
 - Each `socials` value must be a link on that platform's domain. `discord` also accepts a bare Discord user ID.
-- `custom_embed` fields:
-  - `title` (up to 60 characters) and `description` (up to 200): templates that accept `%{post_title}%`, `%{post_description}%`, `%{username}%` and `%{nickname}%`.
+- `custom_embed` replaces the whole embed, so send every field you want to keep. All fields are optional:
+  - `title` (up to 100 characters), `description` (up to 500) and `small_text` (up to 100): the text of the link preview. The title is plain text, `small_text` is one line, and both `description` and `small_text` accept [formatting](#formatting-and-variables).
+  - `title_size`: `small`, `medium` or `large`. `small` when left out.
+  - `title_link`: `false` stops the title from linking to the post.
   - `theme_color`: a hex color such as `#F0B100`.
-  - `small_text` (up to 50): the small site name line.
+  - `hide_color`: `true` hides the color line in Discord link previews.
   - `show_avatar`: `true` shows your avatar beside the text in Discord link previews. Off when left out.
-  - `buttons`: up to 3 link buttons under the Discord link preview, each `{ "label": "...", "url": "...", "emoji": "..." }`. Labels are up to 30 characters. `emoji` is optional and takes one standard emoji, like `🎮`, with `©️`, `®️` and `™️` saved as `©`, `®` and `™`; a button needs a label, an emoji or both. Discord always shows these buttons in gray. Links must point to snipp.gg, discord.com, discord.gg, youtube.com, youtu.be, tiktok.com, x.com, twitter.com, github.com, roblox.com, spotify.com, bsky.app, twitch.tv, steamcommunity.com or instagram.com, and are saved with `https://` added when left out, up to 512 characters in all.
+  - `files`: `all`, `first` or `none`, for which of the post's images and videos show in Discord link previews, up to 10. `all` when left out.
+  - `spoiler`: `none`, `files` or `card`, for what stays covered until someone clicks it. `none` when left out.
+  - `buttons`: up to 5 link buttons, each `{ "label": "...", "url": "...", "emoji": "..." }`. Labels are up to 50 characters. `emoji` is optional and takes one standard emoji, like `🎮`, with `©️`, `®️` and `™️` saved as `©`, `®` and `™`; a button needs a label, an emoji or both. Discord always shows these buttons in gray. Links must point to snipp.gg, discord.com, discord.gg, youtube.com, youtu.be, tiktok.com, x.com, twitter.com, github.com, roblox.com, spotify.com, bsky.app, twitch.tv, steamcommunity.com or instagram.com, and are saved with `https://` added when left out, up to 512 characters in all.
+  - `layout`: the parts from top to bottom, as a list of `{ "type": "..." }`. Each of `small_text`, `title`, `description`, `files` and `buttons` can appear once, and any you leave out go at the end in that order. You can also add up to 3 text blocks, `{ "type": "text", "content": "..." }` with up to 300 characters each, and up to 5 dividers, `{ "type": "divider" }`. A divider takes `"line": false` for an empty gap and `"large": true` for more space.
+- Only Discord uses every field. Other apps get the small text, title, description, theme color and the post's first file.
+- Discord limits a link preview to 3,000 bytes. When an embed is larger, extra files are left out first, then buttons, then text blocks.
+- An embed with only default values is saved as `null`.
 - `theme` must be one of `red`, `orange`, `amber`, `yellow`, `pastel_yellow`, `pastel_orange`, `lime`, `light_green`, `slime`, `green`, `emerald`, `teal`, `ice`, `cyan`, `sky`, `pastel_blue`, `blue`, `midnight_blue`, `indigo`, `light_violet`, `violet`, `purple`, `magenta`, `fuchsia`, `pastel_purple`, `light_pink`, `pink`, `rose`, `dark_rose` or `dynamic`. It is only visible to you.
-- On Free, sending `theme`, or `custom_embed` as anything but `null`, returns `403` with type `plan_required`. Free accounts can still clear an embed with `null`.
+- On Free, sending `theme`, or a valid `custom_embed`, returns `403` with type `plan_required`. Free accounts can still clear an embed with `null`.
 - `avatar` and `banner` are not accepted here; use [Upload Avatar](/relay-reference/endpoint/users/upload-avatar) and [Upload Banner](/relay-reference/endpoint/users/upload-banner). `email` can only be changed on the website. Both return `400`.
 - A suspended account cannot change its username, nickname or bio.
 - The response is your full account, as returned by [`GET /users/@me`](/relay-reference/endpoint/users/get).
 - Rate limited to 10 requests per minute.
+
+## Formatting and variables
+
+Variables fill in for each post. They work in every text, button label and button link of a `custom_embed`:
+
+| Variable | Value |
+|----------|-------|
+| `%{post_title}%`, `%{post_description}%` | The post's title and description. |
+| `%{username}%`, `%{nickname}%` | Your username and nickname. |
+| `%{views}%`, `%{likes}%`, `%{comments}%` | The post's counts when the link is shared. Discord keeps a preview for a while, so they can lag behind. |
+| `%{date}%`, `%{time_ago}%` | When the post was created. In `description`, `small_text` and text blocks, Discord shows them in each viewer's own time zone, `time_ago` as relative time. Everywhere else, both are the UTC date, like `2026-12-24`. |
+| `%{file_name}%`, `%{file_type}%`, `%{file_size}%`, `%{resolution}%` | Details of the post's first file. |
+| `%{file_count}%` | How many files the post has. |
+| `%{post_url}%`, `%{profile_url}%` | Links to the post and to your profile. |
+
+`description`, `small_text` and text blocks accept Discord formatting: bold, italics, underline, strikethrough, spoilers, inline code and links such as `[my profile](%{profile_url}%)`. `description` and text blocks also accept headings, lists and quotes. Links only work for the sites that buttons allow. Any other link shows as plain text.
 
 ## Examples
 
@@ -47,6 +71,21 @@ curl -X PATCH "https://relay.snipp.gg/users/@me" \
   -H "relay-key: YOUR_RELAY_KEY" \
   -H "Content-Type: application/json" \
   -d '{"theme": "pastel_blue"}'
+```
+
+```bash
+curl -X PATCH "https://relay.snipp.gg/users/@me" \
+  -H "relay-key: YOUR_RELAY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "custom_embed": {
+      "title": "%{post_title}%",
+      "title_size": "large",
+      "description": "**%{views}%** views, uploaded %{time_ago}%",
+      "theme_color": "#F0B100",
+      "layout": [{ "type": "title" }, { "type": "files" }, { "type": "divider" }, { "type": "description" }]
+    }
+  }'
 ```
 
 ## Responses

@@ -7298,25 +7298,67 @@
         "type": "object",
         "properties": {
           "title": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 100,
+            "description": "Accepts variables such as `%{post_title}%`."
+          },
+          "title_size": {
+            "type": "string",
+            "enum": [
+              "small",
+              "medium",
+              "large"
+            ],
+            "description": "Size of the title in Discord link previews. `small` when omitted."
+          },
+          "title_link": {
+            "type": "boolean",
+            "description": "Whether the title links to the post in Discord link previews. On when omitted."
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 500,
+            "description": "Accepts variables and Discord formatting."
           },
           "theme_color": {
-            "type": "string"
+            "type": "string",
+            "description": "A hex color such as `#F0B100`."
+          },
+          "hide_color": {
+            "type": "boolean",
+            "description": "Hides the color line in Discord link previews. Off when omitted."
           },
           "small_text": {
-            "type": "string"
+            "type": "string",
+            "maxLength": 100,
+            "description": "One line. Accepts variables and inline Discord formatting."
           },
           "show_avatar": {
             "type": "boolean",
             "description": "Shows your avatar beside the text in Discord link previews. Off when omitted."
           },
+          "files": {
+            "type": "string",
+            "enum": [
+              "all",
+              "first",
+              "none"
+            ],
+            "description": "Which of the post's images and videos show in Discord link previews, up to 10. `all` when omitted."
+          },
+          "spoiler": {
+            "type": "string",
+            "enum": [
+              "none",
+              "files",
+              "card"
+            ],
+            "description": "What stays covered in Discord link previews until someone clicks it. `none` when omitted."
+          },
           "buttons": {
             "type": "array",
-            "maxItems": 3,
-            "description": "Link buttons under the Discord link preview. Links must point to a supported site: snipp.gg, discord.com, discord.gg, youtube.com, youtu.be, tiktok.com, x.com, twitter.com, github.com, roblox.com, spotify.com, bsky.app, twitch.tv, steamcommunity.com or instagram.com.",
+            "maxItems": 5,
+            "description": "Link buttons in the Discord link preview. Links must point to a supported site: snipp.gg, discord.com, discord.gg, youtube.com, youtu.be, tiktok.com, x.com, twitter.com, github.com, roblox.com, spotify.com, bsky.app, twitch.tv, steamcommunity.com or instagram.com.",
             "items": {
               "type": "object",
               "required": [
@@ -7325,17 +7367,55 @@
               "properties": {
                 "label": {
                   "type": "string",
-                  "maxLength": 30,
-                  "description": "Needed unless the button has an emoji."
+                  "maxLength": 50,
+                  "description": "Needed unless the button has an emoji. Accepts variables."
                 },
                 "url": {
                   "type": "string",
                   "maxLength": 512,
-                  "description": "Up to 512 characters once `https://` is added."
+                  "description": "Up to 512 characters once `https://` is added. Accepts variables."
                 },
                 "emoji": {
                   "type": "string",
                   "description": "One standard emoji shown before the label, like `🎮`. Custom Discord emoji are not supported. `©️`, `®️` and `™️` are saved as `©`, `®` and `™`."
+                }
+              }
+            }
+          },
+          "layout": {
+            "type": "array",
+            "description": "The parts of the Discord link preview from top to bottom. Omitted when they are in the default order: small text, title, description, files, buttons.",
+            "items": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "small_text",
+                    "title",
+                    "description",
+                    "files",
+                    "buttons",
+                    "text",
+                    "divider"
+                  ],
+                  "description": "`text` can appear up to 3 times and `divider` up to 5 times. Every other type appears once."
+                },
+                "content": {
+                  "type": "string",
+                  "maxLength": 300,
+                  "description": "The text of a `text` block. Accepts variables and Discord formatting."
+                },
+                "line": {
+                  "type": "boolean",
+                  "description": "Whether a `divider` draws a line. On when omitted."
+                },
+                "large": {
+                  "type": "boolean",
+                  "description": "Whether a `divider` takes more space. Off when omitted."
                 }
               }
             }
