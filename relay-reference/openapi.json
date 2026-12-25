@@ -7358,7 +7358,7 @@
           "buttons": {
             "type": "array",
             "maxItems": 5,
-            "description": "Link buttons in the Discord link preview. Links must point to a supported site: snipp.gg, discord.com, discord.gg, youtube.com, youtu.be, tiktok.com, x.com, twitter.com, github.com, roblox.com, spotify.com, bsky.app, twitch.tv, steamcommunity.com or instagram.com.",
+            "description": "Link buttons in the Discord link preview. Links must point to a supported site: snipp.gg, snipp.gift, snipp.live, snipp.chat, snipp.si, screenshott.ing, discord.com, discord.gg, youtube.com, youtu.be, tiktok.com, x.com, twitter.com, github.com, roblox.com, spotify.com, bsky.app, twitch.tv, steamcommunity.com or instagram.com.",
             "items": {
               "type": "object",
               "required": [
