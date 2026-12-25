@@ -11,6 +11,8 @@ Report a comment to the moderation team.
 - You cannot report your own comment, a comment on a moderated post, or a comment whose author has blocked you.
 - Comments on drafts, private posts you do not own, and team posts you are not a member of return `404`.
 - You get a `report_received` notification confirming the report.
+- Reporting the same thing again while your first report is still open adds the new reason to that report instead of filing another one.
+- You can have up to 100 reports waiting for review at a time. Past that, new ones return `429`.
 - Reports share one rate limit bucket with [post reports](/relay-reference/endpoint/posts/report) and [user reports](/relay-reference/endpoint/users/report): 3 per minute.
 
 ## Examples

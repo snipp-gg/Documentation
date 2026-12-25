@@ -7,7 +7,7 @@ Let a timed-out user chat again before their timeout ends. Their removed message
 
 ## Behavior
 
-- Only the streamer, their moderators and staff can remove a timeout; anyone else gets `403` with type `forbidden`. A moderator's timeout can only be removed by the streamer or staff.
+- Only the streamer and their moderators can remove a timeout; anyone else gets `403` with type `forbidden`. A moderator's timeout can only be removed by the streamer.
 - Returns `404` if the user is not timed out. A ban is lifted with [Unban Chat User](/relay-reference/endpoint/live/unban) instead.
 
 ## Example

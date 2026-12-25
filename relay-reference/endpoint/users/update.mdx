@@ -50,7 +50,7 @@ Variables fill in for each post. They work in every text, button label and butto
 | `%{post_title}%`, `%{post_description}%` | The post's title and description. |
 | `%{username}%`, `%{nickname}%` | Your username and nickname. |
 | `%{views}%`, `%{likes}%`, `%{comments}%` | The post's counts when the link is shared. Discord keeps a preview for a while, so they can lag behind. |
-| `%{date}%`, `%{time_ago}%` | When the post was created. In `description`, `small_text` and text blocks, Discord shows them in each viewer's own time zone, `time_ago` as relative time. Everywhere else, both are the UTC date, like `2026-12-24`. |
+| `%{date}%`, `%{date_time}%`, `%{time_ago}%` | When the post was created. In `description`, `small_text` and text blocks, Discord shows them in each viewer's own time zone, `time_ago` as relative time. Everywhere else they are in UTC, like `2026-12-24`, or `2026-12-24 18:27 UTC` for `date_time`. |
 | `%{file_name}%`, `%{file_type}%`, `%{file_size}%`, `%{resolution}%` | Details of the post's first file. |
 | `%{file_count}%` | How many files the post has. |
 | `%{post_url}%`, `%{profile_url}%` | Links to the post and to your profile. |

@@ -10,6 +10,8 @@ Report a post to the moderation team.
 - `reason` is optional. When sent it must be a string of at most 200 characters after trimming. Longer reasons are rejected, not truncated.
 - You can report posts you can see. Drafts, team posts, and private posts not shared with you return `404`.
 - You cannot report your own post, a post that is already moderated, or a post whose author has blocked you.
+- Reporting the same thing again while your first report is still open adds the new reason to that report instead of filing another one.
+- You can have up to 100 reports waiting for review at a time. Past that, new ones return `429`.
 - Reports share one rate limit bucket with [user reports](/api-reference/endpoint/users/report): 3 per minute.
 
 ## Examples

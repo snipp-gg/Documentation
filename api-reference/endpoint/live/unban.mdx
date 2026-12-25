@@ -7,7 +7,7 @@ Let a banned user chat again. Their removed messages stay removed.
 
 ## Behavior
 
-- Only the streamer, their moderators and staff can unban people; anyone else gets `403` with type `forbidden`. A banned moderator can only be unbanned by the streamer or staff.
+- Only the streamer and their moderators can unban people; anyone else gets `403` with type `forbidden`. A banned moderator can only be unbanned by the streamer.
 - Returns `404` if the user is not banned. A timeout is lifted with [Remove Chat Timeout](/api-reference/endpoint/live/timeout-remove) instead.
 
 ## Example

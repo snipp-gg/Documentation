@@ -5819,7 +5819,7 @@
               30,
               60
             ],
-            "description": "Slow mode: how many seconds each viewer waits between messages. `0` is off. The streamer, their moderators and staff are exempt."
+            "description": "Slow mode: how many seconds each viewer waits between messages. `0` is off. The streamer and their moderators are exempt."
           },
           "watch_url": {
             "type": "string",
@@ -5946,7 +5946,7 @@
           },
           "deleted": {
             "type": "boolean",
-            "description": "A moderator, the streamer or staff removed it."
+            "description": "A moderator or the streamer removed it."
           },
           "deleted_by": {
             "allOf": [
@@ -5955,7 +5955,7 @@
               }
             ],
             "nullable": true,
-            "description": "Who removed it. Only shown to the streamer, their moderators and staff."
+            "description": "Who removed it. Only shown to the streamer and their moderators."
           },
           "restricted": {
             "type": "string",
@@ -5964,7 +5964,7 @@
               "banned"
             ],
             "nullable": true,
-            "description": "Whether the author is timed out or banned from this chat right now. Only included for the streamer, their moderators and staff."
+            "description": "Whether the author is timed out or banned from this chat right now. Only included for the streamer and their moderators."
           }
         },
         "required": [
