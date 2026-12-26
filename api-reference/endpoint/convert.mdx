@@ -75,6 +75,6 @@ On failure the body is JSON:
 | `401` | `unauthorized` | Missing or invalid key |
 | `403` | `plan_required` | Video to GIF without Plus |
 | `403` | `forbidden` | The team's subscription has lapsed |
-| `413` | `file_too_large` | The file is over your limit |
+| `413` | `file_too_large` | The file is over your limit, or an image's width and height are too large to convert |
 | `429` | `rate_limited` | More than 10 conversions per minute |
 | `500` | `internal` | The conversion failed |
